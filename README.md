@@ -19,7 +19,7 @@ auravenues/
 │   ├── page.tsx              # Home page (Hero, Featured Halls, Why Us)
 │   ├── halls/
 │   │   ├── page.tsx          # Halls listing with sidebar filters
-│   │   └── [id]/page.tsx     # Hall detail with bento gallery
+│   │   └── [id]/page.tsx     # Hall detail with bento gallery + generateStaticParams()
 │   ├── contact/page.tsx      # Split-screen contact form
 │   ├── layout.tsx            # Root layout with Navbar + Footer
 │   └── globals.css           # Global styles + CSS variables
@@ -31,18 +31,11 @@ auravenues/
 ├── constants/
 │   └── halls.ts              # Hall data (6 venues)
 └── public/
-    └── images/               # Place your images here:
+    └── images/               # Placeholder images
         ├── marriage.png
         ├── birthday.png
         └── party.png
 ```
-
-## 🖼️ Adding Your Images
-
-Replace the placeholder images in `public/images/` with your actual high-quality images:
-- `marriage.png` — Used in Hero background + 2 hall cards
-- `birthday.png` — Used in 2 hall cards  
-- `party.png` — Used in 2 hall cards + CTA section background
 
 ## 🎨 Design System
 
@@ -53,29 +46,53 @@ Replace the placeholder images in `public/images/` with your actual high-quality
 | `aura-card` | `#1c1c22` | Cards |
 | `aura-amber` | `#e8a04a` | Primary accent |
 | `aura-gold` | `#f5c842` | CTA gradient |
-| `aura-rose` | `#e85a7a` | Secondary accent |
 | `aura-cream` | `#f5ede0` | Body text |
 | `aura-muted` | `#8888a0` | Muted text |
 
 ## ✨ Features
 
-- **Parallax Hero** with Framer Motion `useScroll` + `useTransform`
-- **Staggered letter animation** on hero heading
-- **Glassmorphism cards** with frosted-blur footers
-- **Entry-on-scroll animations** for feature blocks
-- **Sticky sidebar filters** with live AnimatePresence grid reflow
-- **Bento grid gallery** on hall detail pages
-- **Sticky booking sidebar** with quick enquiry form
-- **Split-screen contact** with floating labels + custom map
-- **Page transitions** with fade + Y-axis shift
-- **Scroll-aware Navbar** (transparent → deep charcoal glass)
-- **Infinite city marquee** scroll
+- **Static Export Ready** (`output: 'export'` in `next.config.mjs`)
+- **generateStaticParams()** for all 6 dynamic hall routes
+- **Parallax Hero** with Framer Motion
+- **Glassmorphism design** throughout
+- **Sticky sidebars** on desktop
+- **Page transitions** between routes
+- **Responsive** mobile-first design
+
+## 🌐 Static Deployment (Render, Netlify, Vercel Static)
+
+1. **Build the static site**:
+   ```bash
+   npm run build
+   ```
+   ✓ Creates `./out` folder with all static HTML/CSS/JS
+
+2. **Deploy `./out` folder**:
+   - **Render**: Static Site → Root: `./out`
+   - **Netlify**: Drag `./out` folder
+   - **Vercel**: Static export (no serverless functions)
+
+3. **Custom Domain** (optional):
+   - Render: Settings → Custom Domains
+   - Point DNS `A` record to Render IP
+
+## 📱 Live Preview
+
+View the static demo: `npm run build && npx serve out`
 
 ## 🛠 Tech Stack
 
-- **Next.js 14** (App Router)
-- **Tailwind CSS** with custom design tokens
-- **Framer Motion** v11
-- **Lucide React** icons
+- **Next.js 14** App Router + Static Export
+- **Tailwind CSS** + Custom CSS vars
+- **Framer Motion** animations
 - **TypeScript**
-- **Google Fonts**: Cormorant Garamond + DM Sans + DM Mono
+- **Lucide React** icons
+- **Responsive** + Dark mode ready
+
+## Adding Your Content
+
+1. Replace `public/images/*` with your venue photos (1200px+ recommended)
+2. Update `constants/halls.ts` with real venue data
+3. Customize colors in `globals.css` (`--aura-amber`, etc.)
+
+**Ready for production deployment!** 🚀

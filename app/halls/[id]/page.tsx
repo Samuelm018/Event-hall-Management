@@ -1,6 +1,5 @@
 "use client";
 
-import { notFound } from "next/navigation";
 import Image from "next/image";
 import Link from "next/link";
 import { motion } from "framer-motion";
@@ -11,7 +10,6 @@ import {
   ArrowLeft,
   Phone,
   Mail,
-  CalendarDays,
   Wifi,
   Music,
   Camera,
@@ -26,6 +24,7 @@ import {
   CheckCircle2,
 } from "lucide-react";
 import { halls } from "@/constants/halls";
+import { notFound } from "next/navigation";
 
 const amenityIcons: Record<string, any> = {
   "Crystal Chandeliers": Sparkles,
@@ -108,8 +107,8 @@ export default function HallDetailPage({ params }: { params: { id: string } }) {
               alt={hall.name}
               fill
               className="object-cover hover:scale-105 transition-transform duration-700"
-              priority
-              sizes="(max-width: 1200px) 66vw"
+              priority={true}
+              sizes="(max-width: 1200px) 66vw, 33vw"
             />
           </motion.div>
           {/* Top right */}
@@ -124,7 +123,7 @@ export default function HallDetailPage({ params }: { params: { id: string } }) {
               alt={`${hall.name} view 2`}
               fill
               className="object-cover hover:scale-105 transition-transform duration-700"
-              sizes="(max-width: 1200px) 33vw"
+              sizes="(max-width: 1200px) 33vw, 33vw"
             />
           </motion.div>
           {/* Bottom right */}
@@ -139,7 +138,7 @@ export default function HallDetailPage({ params }: { params: { id: string } }) {
               alt={`${hall.name} view 3`}
               fill
               className="object-cover hover:scale-105 transition-transform duration-700"
-              sizes="(max-width: 1200px) 33vw"
+              sizes="(max-width: 1200px) 33vw, 33vw"
             />
             {/* View all overlay */}
             <div className="absolute inset-0 bg-aura-black/50 flex items-center justify-center group cursor-pointer hover:bg-aura-black/30 transition-colors">
